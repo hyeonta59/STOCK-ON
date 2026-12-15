@@ -44,14 +44,14 @@
 
 <img width="5581" height="2489" alt="1" src="https://github.com/user-attachments/assets/2510c4a7-2a96-4314-b075-8f3ebdbe5dfc" />
 
-일반사원·부서관리자·총괄관리자·시스템관리자 역할에 따라 발주, 결재, 입고, 재고 관리, 출고, 재고 실사 업무가 이어지는 구조입니다. 기본 결재는 부서관리자가 처리하며, 부서관리자 기안이나 비상대결 요청 시 총괄관리자가 결재 예외 처리를 담당합니다[cite: 8].
+일반사원·부서관리자·총괄관리자·시스템관리자 역할에 따라 발주, 결재, 입고, 재고 관리, 출고, 재고 실사 업무가 이어지는 구조입니다. 기본 결재는 부서관리자가 처리하며, 부서관리자 기안이나 비상대결 요청 시 총괄관리자가 결재 예외 처리를 담당합니다.
 
-- **01 발주 기안:** 일반사원이 필요한 품목을 선택해 발주 등록[cite: 8]
-- **02 발주 결재:** 부서관리자가 발주 내용을 검토하고 승인/반려(반려 시 수정 후 재기안, 예외 시 총괄관리자 결재)[cite: 8]
-- **03 입고 처리:** 승인된 발주 건에 대해 입고 검수 및 전량 입고 조건 확인 후 LOT 등록·재고 반영[cite: 8]
-- **04 재고 관리:** 품목별·LOT별 재고 현황 조회 및 안전재고·유효기간 관리[cite: 8]
-- **05 출고 기안:** 일반사원이 출고 품목과 수량을 입력해 출고 등록[cite: 8]
-- **06~07 출고 결재 및 처리:** 결재 승인 및 가용 재고 검증 후 FIFO/FEFO 기준으로 LOT를 자동 배정해 재고 차감[cite: 8]
+- **01 발주 기안:** 일반사원이 필요한 품목을 선택해 발주 등록
+- **02 발주 결재:** 부서관리자가 발주 내용을 검토하고 승인/반려(반려 시 수정 후 재기안, 예외 시 총괄관리자 결재)
+- **03 입고 처리:** 승인된 발주 건에 대해 입고 검수 및 전량 입고 조건 확인 후 LOT 등록·재고 반영
+- **04 재고 관리:** 품목별·LOT별 재고 현황 조회 및 안전재고·유효기간 관리
+- **05 출고 기안:** 일반사원이 출고 품목과 수량을 입력해 출고 등록
+- **06~07 출고 결재 및 처리:** 결재 승인 및 가용 재고 검증 후 FIFO/FEFO 기준으로 LOT를 자동 배정해 재고 차감
 
 ### 2. Detailed Business Process
 
@@ -74,7 +74,7 @@
 
 - **FEFO:** 유통기한이 빠른 LOT부터 우선 출고
 - **FIFO:** 먼저 입고된 LOT부터 우선 출고
-- 입출고 내역, LOT 정보, 담당자 및 재고 변동 이력 관리[cite: 8]
+- 입출고 내역, LOT 정보, 담당자 및 재고 변동 이력 관리
 
 ---
 
@@ -82,26 +82,44 @@
 
 <img width="5581" height="2489" alt="1" src="https://github.com/user-attachments/assets/63788945-cb5c-4a56-a4eb-4afcafbca507" />
 
-일반 직원·부서 관리자·총괄 책임자·시스템 관리자가 사용하는 React 웹 화면과 Spring Boot 백엔드, 업무 모듈, MySQL 데이터베이스로 구성된 구조입니다. 요청은 API Router·Service Layer·Data Access Layer를 거쳐 업무 모듈과 DB에 반영됩니다[cite: 9].
+일반 직원·부서 관리자·총괄 책임자·시스템 관리자가 사용하는 React 웹 화면과 Spring Boot 백엔드, 업무 모듈, MySQL 데이터베이스로 구성된 구조입니다. 요청은 API Router·Service Layer·Data Access Layer를 거쳐 업무 모듈과 DB에 반영됩니다.
 
 - **Frontend:** React, TypeScript, Vite 기반 웹 인터페이스(Web UI Rendering) 및 REST API 통신
 - **Backend:** Spring Boot 기반 `API Router`, `Service Layer`(업무 로직·트랜잭션), `Data Access Layer`(MyBatis Mapper XML) 및 인증·권한 처리
 - **Business Modules:** 시스템 관리, 기준정보 관리, 발주 관리, 전자결재, 입고 관리, 재고 관리, 출고 관리, 재고 실사, 대시보드
-- **Database Tier:** MySQL `8.0.46` (InnoDB, 16개 테이블) 기반 LOT 재고·입출고 이력·전자결재·권한 데이터 관리[cite: 9]
+- **Database Tier:** MySQL `8.0.46` (InnoDB, 16개 테이블) 기반 LOT 재고·입출고 이력·전자결재·권한 데이터 관리
 
 ---
 
 ## 🖼️ UI & Visualization
 
-시스템 사용자(일반 직원, 부서 관리자, 총괄 책임자, 시스템 관리자) 권한에 따라 필요한 메뉴와 요약 정보를 구분해 제공하고, 발주·결재·입출고·재고 실사 업무를 웹 화면에서 처리할 수 있도록 구성했습니다[cite: 8, 9].
+시스템 사용자(일반 직원, 부서 관리자, 총괄 책임자, 시스템 관리자) 권한에 따라 필요한 메뉴와 요약 정보를 구분해 제공하고, 발주·결재·입출고·재고 실사 업무를 웹 화면에서 처리할 수 있도록 구성했습니다.
 
 - **통합 대시보드:** 일반 직원·부서 관리자·총괄 책임자·시스템 관리자별 권한에 맞춘 업무 현황 및 주요 지표 확인
+<img width="1342" height="487" alt="그림15" src="https://github.com/user-attachments/assets/1f8996bd-2255-44d5-ad8a-7937f35f8948" />
+
 - **품목 및 거래처 관리:** 품목·공급업체 정보 조회 및 등록·수정 관리
+<img width="3301" height="1864" alt="거래처" src="https://github.com/user-attachments/assets/52612d86-abac-4b6f-9066-64a3ae1f18b3" />
+
 - **발주 및 전자결재:** 발주 등록·조회·취소와 부서 관리자·총괄 책임자 결재(승인·반려·위임 등) 진행 상태 확인
+<img width="3283" height="1589" alt="발주" src="https://github.com/user-attachments/assets/c64ee41d-47df-46f8-babe-43ecc77c3724" />
+<img width="3321" height="1871" alt="전자결재" src="https://github.com/user-attachments/assets/97b4c2c4-2931-4f8e-928f-76663f60fd82" />
+
 - **입고 관리:** 승인된 발주 기준 입고 대상 확인 및 입고 등록 처리
+<img width="3391" height="1851" alt="입고" src="https://github.com/user-attachments/assets/bc7feca4-b610-4471-97fa-0d369d98e29e" />
+
+  
 - **재고 및 LOT 관리:** 품목별 재고 현황과 LOT별 수량·유통기한 정보 및 입출고 변동 이력 조회
+<img width="3433" height="1891" alt="재고현황" src="https://github.com/user-attachments/assets/d538c165-df7d-4291-91fa-111db5825cd8" />
+<img width="3349" height="1809" alt="lot" src="https://github.com/user-attachments/assets/7fa80fdd-28e1-4fcf-8544-b8bfc2cee229" />
+
+  
 - **출고 및 재고 실사:** 출고 요청·긴급 출고 승인 처리(FIFO/FEFO 기준 차감) 및 재고 실사 등록·조정 확인
-- **시스템 및 감사 로그:** 사용자·부서·권한 관리와 주요 업무 처리 및 접속 이력 확인[cite: 8, 9]
+<img width="2714" height="2205" alt="그림22" src="https://github.com/user-attachments/assets/8395ef10-3441-477a-bb99-f0641d69909d" />
+
+  
+- **시스템 및 감사 로그:** 사용자·부서·권한 관리와 주요 업무 처리 및 접속 이력 확인
+<img width="2787" height="1191" alt="그림23" src="https://github.com/user-attachments/assets/602c3cd4-f803-4672-83bf-16d02009d345" />
 
 ---
 
