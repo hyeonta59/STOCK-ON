@@ -87,12 +87,13 @@
 - **Frontend:** React, TypeScript, Vite 기반 웹 인터페이스(Web UI Rendering) 및 REST API 통신
 - **Backend:** Spring Boot 기반 `API Router`, `Service Layer`(업무 로직·트랜잭션), `Data Access Layer`(MyBatis Mapper XML) 및 인증·권한 처리
 - **Business Modules:** 시스템 관리, 기준정보 관리, 발주 관리, 전자결재, 입고 관리, 재고 관리, 출고 관리, 재고 실사, 대시보드
-- **Database Tier:** MySQL `8.0.46` (InnoDB, 16개 테이블) 기반 LOT 재고·입출고 이력·전자결재·권한 데이터 관리
+- **Database Tier:** MySQL `8.0.46` (InnoDB, 18개 테이블) 기반 LOT 재고·입출고 이력·전자결재·권한 데이터 관리
 
 ---
-- ### Database ERD
 
-<img width="3532" height="1934" alt="ERD" src="https://github.com/user-attachments/assets/8f021e60-05ae-4bf5-81ac-b9dedfc3e032" />
+### Database ERD
+
+<img width="3532" height="1934" alt="ERD" src="[https://github.com/user-attachments/assets/8f021e60-05ae-4bf5-81ac-b9dedfc3e032](https://github.com/user-attachments/assets/8f021e60-05ae-4bf5-81ac-b9dedfc3e032)" />
 
 총 18개 테이블로 구성된 관계형 스키마이며, 기준정보·결재·입출고·LOT·재고실사·감사로그가 외래키로 연결되어 있습니다.
 
@@ -100,7 +101,6 @@
 - **발주 및 전자결재:** `purchase_requests`, `purchase_request_items`, `approval_histories`를 통해 발주 기안·품목 상세·승인/반려 이력 관리
 - **입고, 출고 및 LOT 재고:** `inbound_receipts`, `inbound_receipt_items`, `outbound_requests`, `outbound_request_items`, `outbound_lot_details`, `inventory_lots`를 통해 LOT별 수량·유통기한 및 출고 LOT 배정 관리
 - **재고 실사, 변동 이력 및 감사 로그:** `stocktakes`, `inventory_movements`, `audit_logs`를 통해 실사 조정, 수량 변동 이력(`before_qty` / `change_qty` / `after_qty`) 및 업무 감사 로그 관리
-- 
 
 ---
 
