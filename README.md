@@ -96,30 +96,34 @@
 시스템 사용자(일반 직원, 부서 관리자, 총괄 책임자, 시스템 관리자) 권한에 따라 필요한 메뉴와 요약 정보를 구분해 제공하고, 발주·결재·입출고·재고 실사 업무를 웹 화면에서 처리할 수 있도록 구성했습니다.
 
 - **통합 대시보드:** 일반 직원·부서 관리자·총괄 책임자·시스템 관리자별 권한에 맞춘 업무 현황 및 주요 지표 확인
-<img width="1342" height="487" alt="그림15" src="https://github.com/user-attachments/assets/1f8996bd-2255-44d5-ad8a-7937f35f8948" />
+
+  <img width="1342" height="487" alt="그림15" src="https://github.com/user-attachments/assets/1f8996bd-2255-44d5-ad8a-7937f35f8948" />
 
 - **품목 및 거래처 관리:** 품목·공급업체 정보 조회 및 등록·수정 관리
-<img width="3301" height="1864" alt="거래처" src="https://github.com/user-attachments/assets/52612d86-abac-4b6f-9066-64a3ae1f18b3" />
+
+  <img width="3301" height="1864" alt="거래처" src="https://github.com/user-attachments/assets/52612d86-abac-4b6f-9066-64a3ae1f18b3" />
 
 - **발주 및 전자결재:** 발주 등록·조회·취소와 부서 관리자·총괄 책임자 결재(승인·반려·위임 등) 진행 상태 확인
-<img width="3283" height="1589" alt="발주" src="https://github.com/user-attachments/assets/c64ee41d-47df-46f8-babe-43ecc77c3724" />
-<img width="3321" height="1871" alt="전자결재" src="https://github.com/user-attachments/assets/97b4c2c4-2931-4f8e-928f-76663f60fd82" />
+
+  <img width="3283" height="1589" alt="발주" src="https://github.com/user-attachments/assets/c64ee41d-47df-46f8-babe-43ecc77c3724" />
+  <img width="3321" height="1871" alt="전자결재" src="https://github.com/user-attachments/assets/97b4c2c4-2931-4f8e-928f-76663f60fd82" />
 
 - **입고 관리:** 승인된 발주 기준 입고 대상 확인 및 입고 등록 처리
-<img width="3391" height="1851" alt="입고" src="https://github.com/user-attachments/assets/bc7feca4-b610-4471-97fa-0d369d98e29e" />
 
-  
+  <img width="3391" height="1851" alt="입고" src="https://github.com/user-attachments/assets/bc7feca4-b610-4471-97fa-0d369d98e29e" />
+
 - **재고 및 LOT 관리:** 품목별 재고 현황과 LOT별 수량·유통기한 정보 및 입출고 변동 이력 조회
-<img width="3433" height="1891" alt="재고현황" src="https://github.com/user-attachments/assets/d538c165-df7d-4291-91fa-111db5825cd8" />
-<img width="3349" height="1809" alt="lot" src="https://github.com/user-attachments/assets/7fa80fdd-28e1-4fcf-8544-b8bfc2cee229" />
 
-  
+  <img width="3433" height="1891" alt="재고현황" src="https://github.com/user-attachments/assets/d538c165-df7d-4291-91fa-111db5825cd8" />
+  <img width="3349" height="1809" alt="lot" src="https://github.com/user-attachments/assets/7fa80fdd-28e1-4fcf-8544-b8bfc2cee229" />
+
 - **출고 및 재고 실사:** 출고 요청·긴급 출고 승인 처리(FIFO/FEFO 기준 차감) 및 재고 실사 등록·조정 확인
-<img width="2714" height="2205" alt="그림22" src="https://github.com/user-attachments/assets/8395ef10-3441-477a-bb99-f0641d69909d" />
 
-  
+  <img width="2714" height="2205" alt="그림22" src="https://github.com/user-attachments/assets/8395ef10-3441-477a-bb99-f0641d69909d" />
+
 - **시스템 및 감사 로그:** 사용자·부서·권한 관리와 주요 업무 처리 및 접속 이력 확인
-<img width="2787" height="1191" alt="그림23" src="https://github.com/user-attachments/assets/602c3cd4-f803-4672-83bf-16d02009d345" />
+
+  <img width="2787" height="1191" alt="그림23" src="https://github.com/user-attachments/assets/602c3cd4-f803-4672-83bf-16d02009d345" />
 
 ---
 
