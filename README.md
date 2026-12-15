@@ -1,28 +1,188 @@
-# STOCK:ON
+# 📦 STOCK:ON
 
-전자결재 기반 스마트 재고·물류 관리 시스템
-
-## 1. 프로젝트 소개
+## 📌 Overview
 
 중소 유통기업의 발주, 전자결재, 입고, 출고 및 재고 관리 업무를 통합하여 관리하는 웹 기반 시스템입니다.
 
-- 개발 기간: 2026.11.24 ~ 2026.12.10
-- 개발 인원: 4명
+- **개발 기간:** 2026.11.24 – 2026.12.10
+- **개발 인원:** 4명
+- **담당 역할:** 품목 관리, 입고 처리, 재고 관리 및 재고 실사 기능 개발
+- **주요 기능:** 품목·거래처 관리, 발주 및 전자결재, 입고·출고, LOT 기반 재고 관리, 재고 실사, 감사 로그
 
-## 2. 기술 스택
+---
+
+## 🛠️ Tech Stack
 
 | 구분 | 기술 |
-|---|---|
-| Frontend | React, TypeScript, Vite |
-| Backend | Java 21, Spring Boot 4.0.10 |
-| Security | Spring Security, JWT, BCrypt |
-| ORM / SQL Mapper | MyBatis |
-| Database | MySQL 8.0 |
-| Build Tool | Gradle Wrapper, npm |
-| IDE | Visual Studio Code |
-| Version Control | Git, GitHub |
+| --- | --- |
+| **Frontend** | Node.js, React, TypeScript, Vite, Axios |
+| **Backend** | Java 21, Spring Boot 4.0.10, Spring Web, Spring Security, JWT, BCrypt, MyBatis |
+| **Database** | MySQL 8.0 |
+| **Build Tool** | Gradle Wrapper, npm |
+| **Tool & VCS** | Visual Studio Code, Git, GitHub, MySQL 관리 도구 |
 
-## 3. 프로젝트 구조
+---
+
+## 💡 Contribution
+
+프로젝트에서 **품목 관리, 입고 처리, 재고 관리 및 재고 실사 기능**을 담당했습니다. 입고 및 재고 데이터가 업무 흐름에 따라 처리되고, LOT 단위의 재고 정보를 확인할 수 있도록 관련 기능을 구현했습니다.
+
+- **품목 관리:** 품목 정보 조회 및 관리 기능 구현
+- **입고 처리:** 입고 대상 데이터 조회 및 입고 처리 기능 구현
+- **재고 관리:** 입고 데이터를 기반으로 재고 현황 및 LOT 정보 조회 기능 구현
+- **재고 실사:** 실사 대상 재고 확인 및 실사 업무 기능 구현
+- **재고 데이터 처리:** 재고 데이터 조회 및 일괄 처리 로직 구현
+- **협업 및 형상 관리:** 도메인별 `feature/inventory` 브랜치에서 기능 개발 및 통합 브랜치(`integration/abcd` 등) 연계, Pull Request 기반 병합, 팀원 1명 이상 코드 리뷰 승인 및 통합 테스트 후 `main` 반영
+
+---
+
+## 🔄 Pipeline & Flow
+
+### 1. Pipeline
+
+<!-- 전체 업무 흐름도 이미지 삽입 -->
+
+전자결재를 통해 승인된 발주 정보를 기준으로 입고가 진행되고, 입고된 품목은 LOT 단위로 재고에 반영됩니다. 이후 출고 요청 및 승인에 따라 재고가 차감되며, 재고 실사를 통해 실제 재고와 시스템 재고를 확인하는 구조입니다.
+
+- **1단계 (발주):** 품목 및 거래처 선택 → 발주 등록
+- **2단계 (전자결재):** 발주 요청 → 부서 관리자 승인 → 총괄 책임자 승인
+- **3단계 (입고):** 승인된 발주 확인 → 입고 처리 → LOT 생성 및 재고 반영
+- **4단계 (재고):** 품목별 재고 현황 및 LOT 정보 조회
+- **5단계 (출고):** 출고 요청 → 전자결재 → LOT 기준 재고 차감
+- **6단계 (재고 실사):** 실사 대상 확인 → 실물 재고 대조 → 실사 결과 관리
+
+### 2. Detailed Business Process
+
+<!-- 상세 업무 프로세스 이미지 삽입 -->
+
+**입고 및 재고 관리**
+
+- 승인 완료된 발주 정보를 기반으로 입고 대상 확인
+- 발주 수량과 입고 수량을 기준으로 입고 처리
+- 입고 데이터에 따라 LOT 단위 재고 정보 관리
+- 품목별 재고 현황 및 LOT별 수량 조회
+
+**전자결재 및 출고 관리**
+
+- 일반 사원은 부서 관리자에게 승인 요청
+- 부서 관리자는 승인 요청을 검토하고 결재 처리
+- 긴급 출고는 사유 입력 후 총괄 책임자에게 승인 요청
+- 출고 승인 후 FIFO 또는 FEFO 기준으로 LOT 재고 차감
+
+**재고 관리 기준**
+
+- FEFO: 유통기한이 빠른 LOT부터 우선 출고
+- FIFO: 먼저 입고된 LOT부터 우선 출고
+- 재고 변경 내역을 통해 입출고 및 재고 변동 이력 확인
+
+---
+
+## 🏗️ Architecture
+
+<!-- 시스템 아키텍처 이미지 삽입 -->
+
+React 기반 프론트엔드와 Spring Boot 기반 백엔드, MySQL 데이터베이스로 구성된 웹 애플리케이션입니다. 프론트엔드에서 요청한 데이터는 백엔드의 Controller, Service, MyBatis Mapper 계층을 거쳐 처리되며, 데이터베이스와 연동됩니다.
+
+- **Presentation:** React, TypeScript, Vite 기반 화면 및 사용자 인터페이스
+- **Application:** Spring Boot 기반 REST API 및 업무 로직 처리
+- **Security:** Spring Security, JWT, BCrypt 기반 인증 및 권한 관리
+- **Data Access:** MyBatis Mapper 및 XML을 통한 SQL 처리
+- **Database:** MySQL 8.0 기반 품목, 발주, 입출고, 재고 및 사용자 데이터 관리
+
+---
+
+## 👤 Use Cases
+
+<!-- Use Case 다이어그램 이미지 삽입 -->
+
+사용자 권한에 따라 발주, 전자결재, 입고, 출고 및 재고 관리 기능을 구분하여 제공합니다.
+
+**일반 사원**
+
+- 품목 및 거래처 정보 조회
+- 발주 및 출고 요청
+- 전자결재 승인 요청
+- 재고 현황 조회
+
+**부서 관리자**
+
+- 부서별 발주 및 출고 승인
+- 부서 업무 및 재고 현황 확인
+
+**총괄 책임자**
+
+- 긴급 출고 승인
+- 전사 업무 및 재고 현황 확인
+
+**시스템 관리자**
+
+- 사원 및 부서 관리
+- 사용자 권한 관리
+- 감사 로그 확인
+
+---
+
+## 📊 Performance
+
+### 1. 주요 기능 구현 현황
+
+| 구분 | 주요 구현 기능 |
+| --- | --- |
+| **인증 및 권한** | JWT 기반 인증 및 사용자 권한 관리 |
+| **품목 관리** | 품목 정보 조회 및 관리 |
+| **발주 및 전자결재** | 발주 요청 및 승인 처리 |
+| **입고 관리** | 승인된 발주 기반 입고 처리 |
+| **재고 관리** | 품목별 재고 및 LOT 정보 관리 |
+| **출고 관리** | 승인 기반 출고 및 LOT 재고 차감 |
+| **재고 실사** | 실사 대상 확인 및 실사 결과 관리 |
+| **감사 로그** | 주요 업무 처리 이력 관리 |
+
+### 2. 재고 관리 및 출고 처리 기준
+
+| 항목 | 처리 기준 | 설명 |
+| --- | --- | --- |
+| **LOT 관리** | LOT 단위 관리 | 입고 건별 재고 추적 |
+| **FEFO** | 유통기한 우선 | 유통기한이 빠른 재고부터 출고 |
+| **FIFO** | 입고 순서 우선 | 먼저 입고된 재고부터 출고 |
+| **입고 수량** | 발주 수량 기준 | 발주 수량과 동일한 수량으로 입고 처리 |
+| **긴급 출고** | 별도 승인 절차 | 긴급 사유 입력 후 총괄 책임자 승인 |
+
+---
+
+## 🖼️ UI & Visualization
+
+<!-- 실제 구현한 UI 화면 이미지 삽입 -->
+
+**대시보드**
+
+- 사용자 권한에 따른 주요 업무 현황 및 요약 정보 확인
+
+**품목 및 거래처 관리**
+
+- 품목 및 거래처 정보 조회와 관리
+
+**발주 및 전자결재**
+
+- 발주 요청 및 결재 진행 상태 확인
+- 승인 요청 및 결재 결과 확인
+
+**입고 관리**
+
+- 승인된 발주 정보 확인 및 입고 처리
+
+**재고 및 LOT 관리**
+
+- 품목별 재고 현황 조회
+- LOT별 수량 및 유통기한 정보 확인
+
+**출고 및 재고 실사**
+
+- 출고 요청 및 처리 상태 확인
+- 재고 실사 대상 및 결과 확인
+
+---
+
+## 📂 Structure
 
 ```text
 STOCK-ON/
@@ -47,168 +207,3 @@ STOCK-ON/
 ├── docs/
 ├── .gitignore
 └── README.md
-```
-
-## 4. 팀원별 담당 기능
-
-| 담당자 | 담당 기능 | 개발 브랜치 |
-|---|---|---|
-| 이효빈 | 인증, 권한, 사원·부서 관리, 감사 로그 | feature/auth-admin |
-| 최재하 | 발주, 전자결재, 거래처 관리 | feature/purchase |
-| 이시현 | 품목, 입고, 재고, 재고 실사 | feature/inventory |
-| 김상원 | 출고 요청, LOT 차감, FIFO/FEFO | feature/outbound |
-
-## 5. 개발 환경 설정
-
-### 5.1 필수 설치 프로그램
-
-- Java JDK 21
-- Node.js 22
-- MySQL 8.0
-- MySQL Workbench
-- Git
-- Visual Studio Code
-
-VS Code 권장 확장 프로그램:
-
-- Extension Pack for Java
-- Spring Boot Extension Pack
-- Gradle for Java
-- ESLint
-- Prettier
-
-별도의 Conda 가상환경이나 Gradle 설치는 필요하지 않습니다.
-
-### 5.2 프로젝트 다운로드
-
-```powershell
-git clone <GitHub Repository 주소>
-cd STOCK-ON
-```
-
-본인의 담당 브랜치로 이동합니다.
-
-```powershell
-git switch feature/auth-admin
-```
-
-### 5.3 DB 설정
-
-1. MySQL Workbench를 실행합니다.
-2. 로컬 MySQL 서버에 접속합니다.
-3. `database/stockon_schema.sql` 파일을 실행합니다.
-4. stockon 데이터베이스와 16개 테이블이 생성되었는지 확인합니다.
-
-### 5.4 백엔드 환경변수 설정
-
-```powershell
-cd backend
-Copy-Item .env.example .env
-```
-
-생성된 `.env` 파일에 본인의 MySQL 접속 정보를 입력합니다.
-
-```dotenv
-DB_HOST=localhost
-DB_PORT=3306
-DB_NAME=stockon
-DB_USERNAME=root
-DB_PASSWORD=본인의_MySQL_비밀번호
-```
-
-`.env` 파일은 GitHub에 업로드하지 않습니다.
-
-### 5.5 백엔드 실행 및 테스트
-
-Gradle 환경 확인:
-
-```powershell
-.\gradlew.bat --version
-```
-
-DB 연결 및 MyBatis 조회 테스트:
-
-```powershell
-.\gradlew.bat test --tests "com.stockon.DatabaseConnectionTest" --info
-```
-
-백엔드 서버 실행:
-
-```powershell
-.\gradlew.bat bootRun
-```
-
-서버 주소: http://localhost:8080
-
-### 5.6 프론트엔드 실행
-
-새로운 터미널에서 프로젝트 최상위 폴더를 기준으로 실행합니다.
-
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-터미널에 출력된 Local 주소로 접속합니다.
-
-## 6. Git 협업 규칙
-
-### 6.1 브랜치 구성
-
-- main: 최종 안정 버전
-- develop: 개발 기능 통합
-- feature/*: 담당자별 기능 개발
-
-main과 develop 브랜치에 직접 Push하지 않고 Pull Request를 통해 병합합니다.
-
-### 6.2 개발 시작 전
-
-```powershell
-git switch 본인의_브랜치
-git fetch origin
-git merge origin/develop
-```
-
-### 6.3 개발 완료 후
-
-```powershell
-git add .
-git commit -m "feat: 구현한 기능 설명"
-git push origin 본인의_브랜치
-```
-
-GitHub에서 본인의 feature 브랜치를 develop 브랜치로 병합하는 Pull Request를 생성합니다.
-
-### 6.4 커밋 메시지 규칙
-
-| Prefix | 설명 |
-|---|---|
-| feat | 새로운 기능 추가 |
-| fix | 오류 수정 |
-| refactor | 코드 리팩토링 |
-| docs | 문서 작성 및 수정 |
-| style | 코드 형식 및 UI 수정 |
-| test | 테스트 코드 작성 |
-| chore | 개발 환경 및 설정 변경 |
-
-## 7. 공통 개발 규칙
-
-- 담당 도메인 패키지를 기준으로 개발합니다.
-- Controller, Service, Mapper, Domain, DTO 계층을 분리합니다.
-- MyBatis XML Mapper를 사용합니다.
-- 공통 파일 수정 시 팀원과 사전에 협의합니다.
-- DB 스키마 변경 시 팀원 전체에게 공유합니다.
-- 재고 변경과 관련된 기능은 트랜잭션 및 동시성 제어를 고려합니다.
-- 비밀번호, JWT Secret Key 등 민감한 정보는 환경변수로 관리합니다.
-
-## 8. GitHub 업로드 제외 대상
-
-- .env
-- node_modules/
-- dist/
-- build/
-- .gradle/
-- IDE 개인 설정 파일
-
-환경변수 공유가 필요한 경우 `.env.example` 파일을 사용합니다.
