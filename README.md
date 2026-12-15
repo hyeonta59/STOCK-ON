@@ -2,7 +2,7 @@
 
 ## 📌 Overview
 
-<img width="2154" height="1004" alt="그림14" src="https://github.com/user-attachments/assets/54bec5b3-8324-4c3a-be99-1a6dfcec8b27" />
+<img width="2154" height="1004" alt="그림14" src="[https://github.com/user-attachments/assets/54bec5b3-8324-4c3a-be99-1a6dfcec8b27](https://github.com/user-attachments/assets/54bec5b3-8324-4c3a-be99-1a6dfcec8b27)" />
 
 중소 유통기업의 발주, 전자결재, 입고, 출고 및 재고 관리 업무를 통합하여 관리하는 웹 기반 시스템입니다.
 
@@ -38,11 +38,11 @@
 
 ---
 
-## 🔄 Pipeline & Flow
+## 🔄 Pipeline
 
 ### 1. Pipeline
 
-<img width="5581" height="2489" alt="1" src="https://github.com/user-attachments/assets/2510c4a7-2a96-4314-b075-8f3ebdbe5dfc" />
+<img width="5581" height="2489" alt="1" src="[https://github.com/user-attachments/assets/2510c4a7-2a96-4314-b075-8f3ebdbe5dfc](https://github.com/user-attachments/assets/2510c4a7-2a96-4314-b075-8f3ebdbe5dfc)" />
 
 일반사원·부서관리자·총괄관리자·시스템관리자 역할에 따라 발주, 결재, 입고, 재고 관리, 출고, 재고 실사 업무가 이어지는 구조입니다. 기본 결재는 부서관리자가 처리하며, 부서관리자 기안이나 비상대결 요청 시 총괄관리자가 결재 예외 처리를 담당합니다.
 
@@ -55,7 +55,7 @@
 
 ### 2. Detailed Business Process
 
-<img width="691" height="398" alt="3" src="https://github.com/user-attachments/assets/fa7f88ca-5da1-4d8b-aaf2-a6ee5260acd9" />
+<img width="691" height="398" alt="3" src="[https://github.com/user-attachments/assets/fa7f88ca-5da1-4d8b-aaf2-a6ee5260acd9](https://github.com/user-attachments/assets/fa7f88ca-5da1-4d8b-aaf2-a6ee5260acd9)" />
 
 **발주 및 입고 프로세스**
 
@@ -80,7 +80,7 @@
 
 ## 🏗️ Architecture
 
-<img width="5581" height="2489" alt="1" src="https://github.com/user-attachments/assets/63788945-cb5c-4a56-a4eb-4afcafbca507" />
+<img width="5581" height="2489" alt="1" src="[https://github.com/user-attachments/assets/63788945-cb5c-4a56-a4eb-4afcafbca507](https://github.com/user-attachments/assets/63788945-cb5c-4a56-a4eb-4afcafbca507)" />
 
 일반 직원·부서 관리자·총괄 책임자·시스템 관리자가 사용하는 React 웹 화면과 Spring Boot 백엔드, 업무 모듈, MySQL 데이터베이스로 구성된 구조입니다. 요청은 API Router·Service Layer·Data Access Layer를 거쳐 업무 모듈과 DB에 반영됩니다.
 
@@ -91,40 +91,84 @@
 
 ---
 
+### Database ERD
+
+<!-- ERD 이미지 업로드 후 아래 src에 GitHub asset URL을 넣어주세요 -->
+<img width="1600" alt="ERD" src="" />
+
+- **기준정보 및 사용자/권한:** 사용자·부서·권한 및 품목·거래처 마스터 데이터 관리
+- **발주 및 전자결재:** 발주서·결재선·결재 이력 및 승인/반려 상태 관리
+- **입출고, LOT 및 재고 실사:** 입고·출고 내역, LOT별 수량·유통기한, FIFO/FEFO 재고 차감, 재고 실사 조정 및 감사 로그 관리(`database/stockon_schema.sql`)
+
+---
+
 ## 🖼️ UI & Visualization
 
 시스템 사용자(일반 직원, 부서 관리자, 총괄 책임자, 시스템 관리자) 권한에 따라 필요한 메뉴와 요약 정보를 구분해 제공하고, 발주·결재·입출고·재고 실사 업무를 웹 화면에서 처리할 수 있도록 구성했습니다.
 
 - **통합 대시보드:** 일반 직원·부서 관리자·총괄 책임자·시스템 관리자별 권한에 맞춘 업무 현황 및 주요 지표 확인
 
-  <img width="1342" height="487" alt="그림15" src="https://github.com/user-attachments/assets/1f8996bd-2255-44d5-ad8a-7937f35f8948" />
+  <img width="1342" height="487" alt="그림15" src="[https://github.com/user-attachments/assets/1f8996bd-2255-44d5-ad8a-7937f35f8948](https://github.com/user-attachments/assets/1f8996bd-2255-44d5-ad8a-7937f35f8948)" />
 
 - **품목 및 거래처 관리:** 품목·공급업체 정보 조회 및 등록·수정 관리
 
-  <img width="3301" height="1864" alt="거래처" src="https://github.com/user-attachments/assets/52612d86-abac-4b6f-9066-64a3ae1f18b3" />
+  <img width="3301" height="1864" alt="거래처" src="[https://github.com/user-attachments/assets/52612d86-abac-4b6f-9066-64a3ae1f18b3](https://github.com/user-attachments/assets/52612d86-abac-4b6f-9066-64a3ae1f18b3)" />
 
 - **발주 및 전자결재:** 발주 등록·조회·취소와 부서 관리자·총괄 책임자 결재(승인·반려·위임 등) 진행 상태 확인
 
-  <img width="3283" height="1589" alt="발주" src="https://github.com/user-attachments/assets/c64ee41d-47df-46f8-babe-43ecc77c3724" />
-  <img width="3321" height="1871" alt="전자결재" src="https://github.com/user-attachments/assets/97b4c2c4-2931-4f8e-928f-76663f60fd82" />
+  <img width="3283" height="1589" alt="발주" src="[https://github.com/user-attachments/assets/c64ee41d-47df-46f8-babe-43ecc77c3724](https://github.com/user-attachments/assets/c64ee41d-47df-46f8-babe-43ecc77c3724)" />
+  <img width="3321" height="1871" alt="전자결재" src="[https://github.com/user-attachments/assets/97b4c2c4-2931-4f8e-928f-76663f60fd82](https://github.com/user-attachments/assets/97b4c2c4-2931-4f8e-928f-76663f60fd82)" />
 
 - **입고 관리:** 승인된 발주 기준 입고 대상 확인 및 입고 등록 처리
 
-  <img width="3391" height="1851" alt="입고" src="https://github.com/user-attachments/assets/bc7feca4-b610-4471-97fa-0d369d98e29e" />
+  <img width="3391" height="1851" alt="입고" src="[https://github.com/user-attachments/assets/bc7feca4-b610-4471-97fa-0d369d98e29e](https://github.com/user-attachments/assets/bc7feca4-b610-4471-97fa-0d369d98e29e)" />
 
 - **재고 및 LOT 관리:** 품목별 재고 현황과 LOT별 수량·유통기한 정보 및 입출고 변동 이력 조회
 
-  <img width="3433" height="1891" alt="재고현황" src="https://github.com/user-attachments/assets/d538c165-df7d-4291-91fa-111db5825cd8" />
-  <img width="3349" height="1809" alt="lot" src="https://github.com/user-attachments/assets/7fa80fdd-28e1-4fcf-8544-b8bfc2cee229" />
+  <img width="3433" height="1891" alt="재고현황" src="[https://github.com/user-attachments/assets/d538c165-df7d-4291-91fa-111db5825cd8](https://github.com/user-attachments/assets/d538c165-df7d-4291-91fa-111db5825cd8)" />
+  <img width="3349" height="1809" alt="lot" src="[https://github.com/user-attachments/assets/7fa80fdd-28e1-4fcf-8544-b8bfc2cee229](https://github.com/user-attachments/assets/7fa80fdd-28e1-4fcf-8544-b8bfc2cee229)" />
 
 - **출고 및 재고 실사:** 출고 요청·긴급 출고 승인 처리(FIFO/FEFO 기준 차감) 및 재고 실사 등록·조정 확인
 
-  <img width="2714" height="2205" alt="그림22" src="https://github.com/user-attachments/assets/8395ef10-3441-477a-bb99-f0641d69909d" />
+  <img width="2714" height="2205" alt="그림22" src="[https://github.com/user-attachments/assets/8395ef10-3441-477a-bb99-f0641d69909d](https://github.com/user-attachments/assets/8395ef10-3441-477a-bb99-f0641d69909d)" />
 
 - **시스템 및 감사 로그:** 사용자·부서·권한 관리와 주요 업무 처리 및 접속 이력 확인
 
-  <img width="2787" height="1191" alt="그림23" src="https://github.com/user-attachments/assets/602c3cd4-f803-4672-83bf-16d02009d345" />
+  <img width="2787" height="1191" alt="그림23" src="[https://github.com/user-attachments/assets/602c3cd4-f803-4672-83bf-16d02009d345](https://github.com/user-attachments/assets/602c3cd4-f803-4672-83bf-16d02009d345)" />
 
+---
+
+## ⚙️ API & Execution Guide
+
+### 주요 API
+
+> 실제 컨트롤러 경로는 프로젝트 구현에 맞춰 확인해 주세요.
+
+| Method | Endpoint | 설명 |
+| --- | --- | --- |
+| `POST` | `/api/auth/login` | 로그인 및 JWT 토큰 발급 |
+| `GET` | `/api/items` | 품목 목록 및 상세 조회 |
+| `POST` | `/api/orders` | 발주 등록 및 전자결재 요청 |
+| `POST` | `/api/inbound` | 입고 검수 및 LOT 재고 반영 |
+| `GET` | `/api/inventory` | 품목별·LOT별 재고 현황 조회 |
+| `POST` | `/api/outbound` | 출고 요청 및 FIFO/FEFO 재고 차감 |
+| `POST` | `/api/stock-counts` | 재고 실사 등록 및 재고 조정 |
+
+### 실행 및 환경 설정 참고
+
+- **사전 준비:** Java 21, Node.js 및 npm, MySQL 8.0 필요
+- **DB 스키마 적용:** MySQL 8.0 실행 후 `database/stockon_schema.sql` 적용
+- **환경변수 관리:** `backend/.env.example` 참고하여 로컬 환경변수 및 DB·JWT 설정 구성(민감 정보 Git 커밋 금지)
+
+~~~powershell
+# 1. Backend 실행 (backend/)
+.\gradlew.bat test
+.\gradlew.bat bootRun
+
+# 2. Frontend 실행 (frontend/)
+npm install
+npm run dev
+npm run build
 ---
 
 ## 📂 Structure
