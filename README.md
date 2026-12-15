@@ -93,9 +93,6 @@
 
 ### Database ERD
 
-<!-- ERD 이미지 업로드 후 아래 src에 GitHub asset URL을 넣어주세요 -->
-<img width="1600" alt="ERD" src="" />
-
 - **기준정보 및 사용자/권한:** 사용자·부서·권한 및 품목·거래처 마스터 데이터 관리
 - **발주 및 전자결재:** 발주서·결재선·결재 이력 및 승인/반려 상태 관리
 - **입출고, LOT 및 재고 실사:** 입고·출고 내역, LOT별 수량·유통기한, FIFO/FEFO 재고 차감, 재고 실사 조정 및 감사 로그 관리(`database/stockon_schema.sql`)
@@ -142,8 +139,6 @@
 
 ### 주요 API
 
-> 실제 컨트롤러 경로는 프로젝트 구현에 맞춰 확인해 주세요.
-
 | Method | Endpoint | 설명 |
 | --- | --- | --- |
 | `POST` | `/api/auth/login` | 로그인 및 JWT 토큰 발급 |
@@ -169,30 +164,3 @@
 npm install
 npm run dev
 npm run build
----
-
-## 📂 Structure
-
-```text
-STOCK-ON/
-├── backend/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/com/stockon/
-│   │   │   └── resources/
-│   │   └── test/
-│   ├── gradle/
-│   ├── build.gradle
-│   ├── gradle.properties
-│   ├── gradlew
-│   ├── gradlew.bat
-│   └── .env.example
-├── frontend/
-│   ├── src/
-│   ├── package.json
-│   └── vite.config.ts
-├── database/
-│   └── stockon_schema.sql
-├── docs/
-├── .gitignore
-└── README.md
