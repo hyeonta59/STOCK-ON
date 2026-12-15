@@ -40,7 +40,7 @@
 
 ### 1. Pipeline
 
-<!-- 전체 업무 흐름도 이미지 삽입 -->
+<img width="5581" height="2489" alt="1" src="https://github.com/user-attachments/assets/2510c4a7-2a96-4314-b075-8f3ebdbe5dfc" />
 
 전자결재를 통해 승인된 발주 정보를 기준으로 입고가 진행되고, 입고된 품목은 LOT 단위로 재고에 반영됩니다. 이후 출고 요청 및 승인에 따라 재고가 차감되며, 재고 실사를 통해 실제 재고와 시스템 재고를 확인하는 구조입니다.
 
@@ -53,7 +53,7 @@
 
 ### 2. Detailed Business Process
 
-<!-- 상세 업무 프로세스 이미지 삽입 -->
+<img width="691" height="398" alt="3" src="https://github.com/user-attachments/assets/fa7f88ca-5da1-4d8b-aaf2-a6ee5260acd9" />
 
 **입고 및 재고 관리**
 
@@ -79,46 +79,15 @@
 
 ## 🏗️ Architecture
 
-<!-- 시스템 아키텍처 이미지 삽입 -->
+<img width="5581" height="2489" alt="1" src="https://github.com/user-attachments/assets/63788945-cb5c-4a56-a4eb-4afcafbca507" />
 
-React 기반 프론트엔드와 Spring Boot 기반 백엔드, MySQL 데이터베이스로 구성된 웹 애플리케이션입니다. 프론트엔드에서 요청한 데이터는 백엔드의 Controller, Service, MyBatis Mapper 계층을 거쳐 처리되며, 데이터베이스와 연동됩니다.
+일반 직원·부서 관리자·총괄 책임자·시스템 관리자가 사용하는 React 웹 화면과 Spring Boot 백엔드, 업무 모듈, MySQL 데이터베이스로 구성된 구조입니다. 요청은 API Router·Service Layer·Data Access Layer를 거쳐 업무 모듈과 DB에 반영됩니다.
 
-- **Presentation:** React, TypeScript, Vite 기반 화면 및 사용자 인터페이스
-- **Application:** Spring Boot 기반 REST API 및 업무 로직 처리
-- **Security:** Spring Security, JWT, BCrypt 기반 인증 및 권한 관리
-- **Data Access:** MyBatis Mapper 및 XML을 통한 SQL 처리
-- **Database:** MySQL 8.0 기반 품목, 발주, 입출고, 재고 및 사용자 데이터 관리
-
----
-
-## 👤 Use Cases
-
-<!-- Use Case 다이어그램 이미지 삽입 -->
-
-사용자 권한에 따라 발주, 전자결재, 입고, 출고 및 재고 관리 기능을 구분하여 제공합니다.
-
-**일반 사원**
-
-- 품목 및 거래처 정보 조회
-- 발주 및 출고 요청
-- 전자결재 승인 요청
-- 재고 현황 조회
-
-**부서 관리자**
-
-- 부서별 발주 및 출고 승인
-- 부서 업무 및 재고 현황 확인
-
-**총괄 책임자**
-
-- 긴급 출고 승인
-- 전사 업무 및 재고 현황 확인
-
-**시스템 관리자**
-
-- 사원 및 부서 관리
-- 사용자 권한 관리
-- 감사 로그 확인
+- **Frontend:** React, TypeScript, Vite 기반 웹 인터페이스(Web UI Rendering) 및 REST API 통신
+- **Backend:** Spring Boot 기반 `API Router`, `Service Layer`(업무 로직·트랜잭션), `Data Access Layer`(MyBatis Mapper XML) 및 인증·권한 처리
+- **Business Modules:** 시스템 관리, 기준정보 관리, 발주 관리, 전자결재, 입고 관리, 재고 관리, 출고 관리, 재고 실사, 대시보드
+- **Database Tier:** MySQL `8.0.46` (InnoDB, 16개 테이블) 기반 LOT 재고·입출고 이력·전자결재·권한 데이터 관리
+```[cite: 7]
 
 ---
 
